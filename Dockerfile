@@ -17,6 +17,5 @@ RUN GOOS=$TARGETOS GOARCH=$TARGETARCH GOARM=${TARGETVARIANT#v} \
     && setcap cap_net_bind_service=+p /usr/bin/caddy
 
 FROM caddy:2.11.9
-LABEL org.opencontainers.image.source="https://github.com/xjasonlyu/docker-caddy"
 
 COPY --from=builder /usr/bin/caddy /usr/bin/caddy

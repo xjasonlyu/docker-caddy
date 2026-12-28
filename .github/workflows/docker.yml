@@ -55,6 +55,8 @@ jobs:
           push: true
           platforms: linux/amd64,linux/arm/v6,linux/arm/v7,linux/arm64,linux/ppc64le
           build-args: CADDY_VERSION=v${{ steps.caddy.outputs.version }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
           tags: |
             xjasonlyu/caddy:latest
             xjasonlyu/caddy:${{ steps.caddy.outputs.version }}
