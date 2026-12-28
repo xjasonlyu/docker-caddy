@@ -10,10 +10,10 @@ ARG CADDY_VERSION
 ARG TARGETOS TARGETARCH TARGETVARIANT
 
 RUN GOOS=$TARGETOS GOARCH=$TARGETARCH GOARM=${TARGETVARIANT#v} \
-    xcaddy build \
-    --output /usr/bin/caddy \
-    --with github.com/mholt/caddy-webdav \
-    --with github.com/caddy-dns/cloudflare \
+        xcaddy build \
+        --output /usr/bin/caddy \
+        --with github.com/mholt/caddy-webdav \
+        --with github.com/caddy-dns/cloudflare \
     && setcap cap_net_bind_service=+p /usr/bin/caddy
 
 FROM caddy:2.11.9
