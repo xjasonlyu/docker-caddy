@@ -1,5 +1,13 @@
 version: 2
 updates:
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "cron"
+      cronjob: "0 5 * * *"
+    cooldown:
+      default-days: 0
+
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
