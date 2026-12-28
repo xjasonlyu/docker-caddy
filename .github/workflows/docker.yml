@@ -12,6 +12,9 @@ permissions:
   contents: read
   packages: write
 
+concurrency:
+  group: ${{ github.workflow }}
+
 jobs:
   build:
     name: Build
